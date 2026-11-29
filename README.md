@@ -1,68 +1,104 @@
-📈 InvestorOS
+InvestorOS
 
-A Stock Market Research and Investment Simulation Platform
+Stock Market Research & Investment Simulation Platform
 
-InvestorOS is a web-based investment platform developed as a university project. It brings together stock market research, portfolio tracking, watchlist management, paper trading, and investment journaling in a single interface.
+InvestorOS is a full-stack web application developed to bring essential investment research and portfolio management tools together in one platform.
 
-The project demonstrates the use of frontend web technologies, backend development, database integration, and user authentication.
+Built using HTML, CSS, vanilla JavaScript, Node.js, Express.js, and MySQL, the platform combines stock market exploration, financial research, portfolio tracking, paper trading, and investment journaling through an interactive dashboard.
 
-✨ Features
+The project demonstrates practical implementation of full-stack web development, REST-style API communication, relational database management, authentication, and financial application workflows.
 
-- Market Dashboard — Explore available stocks and view their prices and price changes.
-- Market Research — Examine sample financial fundamentals and valuation metrics for selected companies.
-- Stock Comparison — Compare financial metrics of different companies.
-- Stock Price Charts — Visualize illustrative historical stock price movements.
-- Watchlist — Keep track of selected stocks.
-- Portfolio Management — Monitor portfolio holdings and investment transactions.
-- Paper Trading — Simulate buying and selling stocks using virtual money without placing real orders.
-- Investment Journal — Record and review investment notes.
-- User Authentication — Register, log in, and manage authenticated sessions.
-- Feedback System — Submit ratings, suggestions, and feedback.
-- Settings & About — Access application settings and project information.
+---
 
-🛠️ Technologies Used
+Key Features
+
+Module| Description
+Market Dashboard| Explore listed stocks, market prices, and price movements through an interactive dashboard.
+Market Research| Examine company fundamentals, financial indicators, and valuation metrics.
+Stock Comparison| Compare selected companies using financial metrics.
+Price Charts| Explore illustrative historical stock price movements through interactive charts.
+Watchlist Management| Save and monitor stocks of interest.
+Portfolio Management| Track holdings, available cash, transactions, and portfolio performance.
+Paper Trading| Simulate stock purchases and sales using virtual capital without executing real market orders.
+Investment Journal| Maintain investment notes and research observations.
+User Authentication| Register, log in, and manage authenticated sessions.
+Feedback System| Submit ratings, suggestions, and application feedback.
+Settings & About| Access application preferences and project information.
+
+Technology Stack
 
 Technology| Purpose
-HTML5| Webpage structure
-CSS3| Styling and responsive interface
-JavaScript| Frontend functionality and interactions
-Node.js| Backend runtime
-Express.js| Backend server and API routes
-MySQL| Relational database
-mysql2| Node.js–MySQL connectivity
+HTML5| Application structure
+CSS3| Styling and responsive layouts
+JavaScript| Frontend functionality and application interactions
+Node.js| Backend runtime environment
+Express.js| Server-side application and API development
+MySQL| Relational database management
+mysql2| MySQL connectivity and database queries
 bcryptjs| Password hashing
 express-session| Session-based authentication
-dotenv| Environment variable configuration
+dotenv| Environment variable management
 
-🏗️ Project Architecture
+System Architecture
 
-InvestorOS follows a client-server architecture.
+InvestorOS follows a client-server architecture with a relational database.
 
-- Frontend: Provides the user interface and handles user interactions.
-- Backend: Processes API requests, authentication, and application logic.
-- Database: Stores application data, including user accounts and relevant transaction and feedback records.
+              USER
+                |
+                v
+       FRONTEND APPLICATION
+         HTML / CSS / JS
+                |
+          HTTP Requests
+                |
+                v
+        NODE.JS + EXPRESS
+         Backend Server
+                |
+          MySQL Queries
+                |
+                v
+          MYSQL DATABASE
+                |
+        Application Data
 
-The frontend communicates with the backend through HTTP API endpoints, while the backend interacts with the MySQL database.
+Frontend
 
-🚀 Getting Started
+- Renders the application interface and dashboard.
+- Handles user interactions and client-side functionality.
+- Communicates with backend API endpoints.
+
+Backend
+
+- Processes HTTP requests and application logic.
+- Handles authentication and session management.
+- Validates paper trading operations.
+- Communicates with the MySQL database.
+
+Database
+
+- Stores user accounts and application records.
+- Maintains stock, watchlist, portfolio, and transaction data.
+- Supports database-backed application functionality.
+
+Getting Started
+
+Follow these instructions to run InvestorOS locally.
 
 Prerequisites
 
-Install the following software:
+Install the following:
 
 - "Node.js" (https://nodejs.org/)
 - "MySQL" (https://www.mysql.com/)
-
-Git is recommended for version control.
+- Git (recommended)
 
 Installation
 
 1. Clone the repository
 
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/mhchy10/InvestorOS.git
 cd InvestorOS
-
-Alternatively, download the repository as a ZIP file and extract it.
 
 2. Install dependencies
 
@@ -70,17 +106,19 @@ npm install
 
 3. Configure environment variables
 
-Create a ".env" file in the project root and configure the required database connection settings and session secret according to the application's server configuration.
+Create a ".env" file in the project root.
 
-Do not commit ".env" files or expose database credentials and session secrets.
+Configure the database connection credentials and session secret according to the application's server configuration.
+
+Never commit ".env" files or expose database credentials and session secrets.
 
 4. Configure the database
 
-Create the required MySQL database and tables using the project's database schema or setup instructions.
+- Create the MySQL database.
+- Set up the required tables and relationships using the project's database schema.
+- Ensure the database configuration matches your local MySQL setup.
 
-Ensure the database connection settings match your local MySQL configuration.
-
-5. Start the application
+5. Start the server
 
 node server.js
 
@@ -90,37 +128,57 @@ Visit:
 
 http://localhost:3000
 
-The application should now be accessible locally, provided the database and environment variables are configured correctly.
+The application should now be accessible locally.
 
-📊 Data & Limitations
+Backend API
 
-InvestorOS is an educational demonstration project.
+The Express backend exposes API endpoints for application functionality.
 
-- Stock price history is illustrative and should not be interpreted as verified historical market data.
-- Sample financial fundamentals are provided for demonstration purposes.
-- Paper trading uses virtual money and does not execute real stock market orders.
-- The platform is not intended to provide financial advice or execute real investments.
+Endpoint| Purpose
+"/api/health"| Check server availability
+"/api/stocks"| Retrieve stock information
+"/api/portfolio"| Access portfolio information
+"/api/trades"| Access paper trading records
 
-🔐 Security
+Data & Project Limitations
 
-The application implements password hashing and session-based authentication.
+InvestorOS is an educational investment simulation project.
 
-Environment variables are used to configure sensitive settings. Production deployment should also account for secure cookie configuration, database access controls, HTTPS, and other appropriate security measures.
+- Simulated Market Data: Stock prices are illustrative and are not verified live market quotes.
+- Historical Data: Historical price movements are simulated for demonstration purposes.
+- Sample Fundamentals: Financial research and valuation metrics are illustrative and should not be treated as verified financial statements.
+- Paper Trading: Transactions use virtual capital and do not interact with real stock exchanges.
+- Investment Disclaimer: InvestorOS does not provide financial advice or execute real investments.
 
-🎓 Project Purpose
+The platform is designed to demonstrate investment-related application workflows rather than provide production-grade financial market data.
 
-InvestorOS was developed to demonstrate practical applications of web development, REST-style API communication, database management, authentication, and interactive financial interfaces.
+Security
 
-The project combines these concepts into a single educational investment platform.
+Security-related implementation includes:
 
-👥 Contributors
+- Password hashing using "bcryptjs".
+- Session-based authentication using "express-session".
+- Environment-based configuration for sensitive credentials.
+- Server-side validation for application operations.
+
+For production deployment, additional measures such as persistent session storage, secure cookie configuration, HTTPS, and appropriate database access controls should be implemented.
+
+Project Objective
+
+InvestorOS was developed as a university project to explore the practical application of full-stack web development in the financial technology domain.
+
+The project brings together frontend development, backend programming, database integration, authentication, and interactive financial tools into a single application.
+
+It represents an early exploration of building technology-driven investment research and simulation systems.
+
+Contributors
 
 Developed as a collaborative university project.
 
-Add contributor names here.
+Add the project contributors and their GitHub profiles here.
 
-## License
+License
 
-InvestorOS is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the "MIT License" (LICENSE).
 
-Copyright (c) 2026 InvestorOS contributors.
+Copyright © 2026 InvestorOS contributors.
