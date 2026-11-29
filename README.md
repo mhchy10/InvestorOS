@@ -4,7 +4,9 @@ Stock Market Research and Investment Simulation Platform
 
 <p align="center">
   <a href="https://investoros.onrender.com"><strong>View Live Application</strong></a>
-</p>---
+</p>
+
+---
 
 Overview
 
