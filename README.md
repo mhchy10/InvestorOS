@@ -2,69 +2,92 @@ InvestorOS
 
 Stock Market Research & Investment Simulation Platform
 
+<p align="center">
+  A web-based platform for stock research, portfolio management, and investment simulation.
+</p><p align="center">
+  <a href="https://investoros.onrender.com"><strong> Live Application</strong></a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/mhchy10/InvestorOS"><strong>GitHub Repository</strong></a>
+</p>---
+
+Overview
+
 InvestorOS is a full-stack web application developed to bring essential investment research and portfolio management tools together in one platform.
 
-Built using HTML, CSS, vanilla JavaScript, Node.js, Express.js, and MySQL, the platform combines stock market exploration, financial research, portfolio tracking, paper trading, and investment journaling through an interactive dashboard.
+Built using HTML, CSS, JavaScript, Node.js, Express.js, and MySQL, it combines stock market exploration, financial research, portfolio tracking, paper trading, and investment journaling through an interactive interface.
 
-The project demonstrates practical implementation of full-stack web development, REST-style API communication, relational database management, authentication, and financial application workflows.
+The project demonstrates practical implementation of frontend development, backend programming, REST-style API communication, relational database management, and user authentication.
 
----
+Features
 
-Key Features
+Market & Research
 
-Module| Description
-Market Dashboard| Explore listed stocks, market prices, and price movements through an interactive dashboard.
-Market Research| Examine company fundamentals, financial indicators, and valuation metrics.
-Stock Comparison| Compare selected companies using financial metrics.
-Price Charts| Explore illustrative historical stock price movements through interactive charts.
-Watchlist Management| Save and monitor stocks of interest.
-Portfolio Management| Track holdings, available cash, transactions, and portfolio performance.
-Paper Trading| Simulate stock purchases and sales using virtual capital without executing real market orders.
-Investment Journal| Maintain investment notes and research observations.
-User Authentication| Register, log in, and manage authenticated sessions.
-Feedback System| Submit ratings, suggestions, and application feedback.
-Settings & About| Access application preferences and project information.
+- Market Dashboard — Explore stocks, market prices, and price movements.
+- Market Research — Examine company fundamentals and valuation metrics.
+- Stock Comparison — Compare selected companies using financial indicators.
+- Price Charts — Visualize illustrative historical stock price movements.
+
+Portfolio & Investment
+
+- Watchlists — Save and monitor stocks of interest.
+- Portfolio Management — Track holdings, available cash, and transactions.
+- Paper Trading — Simulate stock purchases and sales using virtual capital.
+- Investment Journal — Record investment ideas, notes, and research observations.
+
+Account & Application
+
+- User Authentication — Register, log in, and manage authenticated sessions.
+- Feedback System — Submit ratings, suggestions, and feedback.
+- Settings & About — Access application preferences and project information.
 
 Technology Stack
 
-Technology| Purpose
-HTML5| Application structure
-CSS3| Styling and responsive layouts
-JavaScript| Frontend functionality and application interactions
-Node.js| Backend runtime environment
-Express.js| Server-side application and API development
-MySQL| Relational database management
-mysql2| MySQL connectivity and database queries
-bcryptjs| Password hashing
-express-session| Session-based authentication
-dotenv| Environment variable management
+Frontend
+
+- HTML5 — Application structure
+- CSS3 — Styling and responsive layouts
+- JavaScript — Application functionality and interactions
+
+Backend
+
+- Node.js — JavaScript runtime environment
+- Express.js — Server-side application and API development
+
+Database
+
+- MySQL — Relational database management
+- mysql2 — Database connectivity
+
+Authentication & Configuration
+
+- bcryptjs — Password hashing
+- express-session — Session-based authentication
+- dotenv — Environment variable management
 
 System Architecture
 
-InvestorOS follows a client-server architecture with a relational database.
+InvestorOS follows a client-server architecture supported by a relational database.
 
-              USER
-                |
-                v
-       FRONTEND APPLICATION
-         HTML / CSS / JS
-                |
-          HTTP Requests
-                |
-                v
-        NODE.JS + EXPRESS
-         Backend Server
-                |
-          MySQL Queries
-                |
-                v
-          MYSQL DATABASE
-                |
-        Application Data
+       USER
+         |
+         v
+  FRONTEND APPLICATION
+     HTML / CSS / JS
+         |
+    HTTP Requests
+         |
+         v
+   EXPRESS.JS SERVER
+       Node.js
+         |
+    Database Queries
+         |
+         v
+    MYSQL DATABASE
 
 Frontend
 
-- Renders the application interface and dashboard.
+- Renders the user interface and application dashboard.
 - Handles user interactions and client-side functionality.
 - Communicates with backend API endpoints.
 
@@ -72,22 +95,18 @@ Backend
 
 - Processes HTTP requests and application logic.
 - Handles authentication and session management.
-- Validates paper trading operations.
-- Communicates with the MySQL database.
+- Processes application operations and database requests.
 
 Database
 
 - Stores user accounts and application records.
-- Maintains stock, watchlist, portfolio, and transaction data.
-- Supports database-backed application functionality.
+- Maintains relevant watchlist, portfolio, transaction, and feedback data.
 
 Getting Started
 
-Follow these instructions to run InvestorOS locally.
+Run InvestorOS locally using the following instructions.
 
 Prerequisites
-
-Install the following:
 
 - "Node.js" (https://nodejs.org/)
 - "MySQL" (https://www.mysql.com/)
@@ -108,49 +127,37 @@ npm install
 
 Create a ".env" file in the project root.
 
-Configure the database connection credentials and session secret according to the application's server configuration.
+Configure the required database connection credentials and session secret according to the application's server configuration.
 
-Never commit ".env" files or expose database credentials and session secrets.
+Do not commit ".env" files or expose sensitive credentials.
 
 4. Configure the database
 
-- Create the MySQL database.
-- Set up the required tables and relationships using the project's database schema.
+- Create the required MySQL database.
+- Set up the necessary tables using the project's database schema.
 - Ensure the database configuration matches your local MySQL setup.
 
 5. Start the server
 
 node server.js
 
-6. Open the application
+6. Access the application
 
-Visit:
+Open your browser and visit:
 
 http://localhost:3000
 
-The application should now be accessible locally.
+The application should now be accessible locally, provided the database and environment variables are configured correctly.
 
-Backend API
+Data & Limitations
 
-The Express backend exposes API endpoints for application functionality.
+InvestorOS is an educational investment research and simulation project.
 
-Endpoint| Purpose
-"/api/health"| Check server availability
-"/api/stocks"| Retrieve stock information
-"/api/portfolio"| Access portfolio information
-"/api/trades"| Access paper trading records
-
-Data & Project Limitations
-
-InvestorOS is an educational investment simulation project.
-
-- Simulated Market Data: Stock prices are illustrative and are not verified live market quotes.
-- Historical Data: Historical price movements are simulated for demonstration purposes.
-- Sample Fundamentals: Financial research and valuation metrics are illustrative and should not be treated as verified financial statements.
-- Paper Trading: Transactions use virtual capital and do not interact with real stock exchanges.
-- Investment Disclaimer: InvestorOS does not provide financial advice or execute real investments.
-
-The platform is designed to demonstrate investment-related application workflows rather than provide production-grade financial market data.
+- Market Data: Stock prices are illustrative and are not verified live market quotes.
+- Historical Data: Price movements are simulated for demonstration purposes.
+- Financial Fundamentals: Sample financial metrics are illustrative and should not be treated as verified financial statements.
+- Paper Trading: Transactions use virtual capital and do not execute real stock market orders.
+- Investment Disclaimer: The platform does not provide financial advice or execute real investments.
 
 Security
 
@@ -158,16 +165,16 @@ Security-related implementation includes:
 
 - Password hashing using "bcryptjs".
 - Session-based authentication using "express-session".
-- Environment-based configuration for sensitive credentials.
-- Server-side validation for application operations.
+- Environment variables for sensitive configuration.
+- Backend handling of application operations.
 
-For production deployment, additional measures such as persistent session storage, secure cookie configuration, HTTPS, and appropriate database access controls should be implemented.
+Production deployments should also consider HTTPS, secure cookie configuration, persistent session storage, and appropriate database access controls.
 
 Project Objective
 
-InvestorOS was developed as a university project to explore the practical application of full-stack web development in the financial technology domain.
+InvestorOS was developed as a collaborative university project to explore the practical application of full-stack web development in the financial technology domain.
 
-The project brings together frontend development, backend programming, database integration, authentication, and interactive financial tools into a single application.
+The project brings together frontend engineering, backend development, database integration, authentication, and interactive financial tools into a unified investment platform.
 
 It represents an early exploration of building technology-driven investment research and simulation systems.
 
@@ -175,7 +182,7 @@ Contributors
 
 Developed as a collaborative university project.
 
-Add the project contributors and their GitHub profiles here.
+Add contributor names and their GitHub profiles here.
 
 License
 
